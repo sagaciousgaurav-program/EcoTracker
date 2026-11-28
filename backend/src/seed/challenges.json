@@ -1,0 +1,101 @@
+[
+  {
+    "templateKey": "daily_walk_3km",
+    "title": "Walk 3 km Today",
+    "description": "Walk at least 3 km in total today. Log each walk as a Transportation → Walking activity.",
+    "type": "daily",
+    "icon": "walk",
+    "rule": { "kind": "distance", "activityTypes": ["walking"] },
+    "target": 3,
+    "unit": "km",
+    "rewardPoints": 20
+  },
+  {
+    "templateKey": "daily_no_private_vehicle",
+    "title": "Car-Free Day",
+    "description": "Avoid private vehicles today. Log at least one walking, cycling, bus or train trip and no car or motorcycle trips.",
+    "type": "daily",
+    "icon": "car-off",
+    "rule": { "kind": "no_private_vehicle", "activityTypes": ["walking", "cycling", "bus", "train"] },
+    "target": 1,
+    "unit": "trip",
+    "rewardPoints": 20
+  },
+  {
+    "templateKey": "daily_reusable_bottle",
+    "title": "Refill, Don't Buy",
+    "description": "Use a reusable water bottle today instead of buying bottled water.",
+    "type": "daily",
+    "icon": "bottle-soda-outline",
+    "rule": { "kind": "activity_count", "activityTypes": ["reusable_bottle"] },
+    "target": 1,
+    "unit": "refill",
+    "rewardPoints": 20
+  },
+  {
+    "templateKey": "daily_save_electricity",
+    "title": "Power Saver",
+    "description": "Log today's electricity use and keep it at or below 4 kWh.",
+    "type": "daily",
+    "icon": "flash-off",
+    "rule": { "kind": "electricity_below", "activityTypes": ["grid_electricity"] },
+    "target": 4,
+    "unit": "kWh",
+    "rewardPoints": 20
+  },
+  {
+    "templateKey": "daily_five_eco",
+    "title": "Eco High-Five",
+    "description": "Log five eco-friendly activities today (walking, cycling, bus, train, vegetarian meal or reusable bottle).",
+    "type": "daily",
+    "icon": "hand-back-right",
+    "rule": { "kind": "eco_activity_count", "activityTypes": [] },
+    "target": 5,
+    "unit": "activities",
+    "rewardPoints": 20
+  },
+  {
+    "templateKey": "weekly_cycle_20km",
+    "title": "Pedal Power Week",
+    "description": "Cycle a total of 20 km this week.",
+    "type": "weekly",
+    "icon": "bike",
+    "rule": { "kind": "distance", "activityTypes": ["cycling"] },
+    "target": 20,
+    "unit": "km",
+    "rewardPoints": 100
+  },
+  {
+    "templateKey": "weekly_green_commuter",
+    "title": "Green Commuter",
+    "description": "Travel 25 km this week by walking, cycling, bus or train.",
+    "type": "weekly",
+    "icon": "bus",
+    "rule": { "kind": "distance", "activityTypes": ["walking", "cycling", "bus", "train"] },
+    "target": 25,
+    "unit": "km",
+    "rewardPoints": 100
+  },
+  {
+    "templateKey": "weekly_fifteen_eco",
+    "title": "Eco Habit Builder",
+    "description": "Log 15 eco-friendly activities this week.",
+    "type": "weekly",
+    "icon": "sprout",
+    "rule": { "kind": "eco_activity_count", "activityTypes": [] },
+    "target": 15,
+    "unit": "activities",
+    "rewardPoints": 100
+  },
+  {
+    "templateKey": "weekly_veg_week",
+    "title": "Plant-Powered Week",
+    "description": "Eat 7 vegetarian meals this week.",
+    "type": "weekly",
+    "icon": "food-apple",
+    "rule": { "kind": "activity_count", "activityTypes": ["vegetarian_meal"] },
+    "target": 7,
+    "unit": "meals",
+    "rewardPoints": 100
+  }
+]

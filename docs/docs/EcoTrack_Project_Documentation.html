@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>EcoTrack – Complete Technical Documentation & College Project Report</title>
+<style>
+  @page {
+    size: A4;
+    margin: 18mm 16mm 18mm 16mm;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: #132A1C;
+    line-height: 1.55;
+    font-size: 10.5pt;
+    margin: 0;
+    padding: 0;
+  }
+  .cover {
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 255mm;
+    border: 3px solid #166534;
+    border-radius: 14px;
+    padding: 28mm 20mm;
+    background: linear-gradient(180deg, #F8FAF7 0%, #ECFDF5 100%);
+  }
+  .badge {
+    display: inline-block;
+    background: #166534;
+    color: #FFF;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 9pt;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+  }
+  .cover h1 {
+    font-size: 28pt;
+    color: #166534;
+    margin: 14px 0 8px 0;
+    line-height: 1.15;
+  }
+  .cover h2 {
+    font-size: 14pt;
+    color: #1F4D32;
+    font-weight: 600;
+    margin: 0 0 22px 0;
+  }
+  .cover-box {
+    background: #FFFFFF;
+    border: 1px solid #BBF7D0;
+    border-left: 5px solid #166534;
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin-top: 16px;
+  }
+  h1.sec {
+    font-size: 16pt;
+    color: #166534;
+    border-bottom: 2px solid #166534;
+    padding-bottom: 5px;
+    margin-top: 22px;
+    margin-bottom: 10px;
+    page-break-after: avoid;
+  }
+  h2.sub {
+    font-size: 12.5pt;
+    color: #14532D;
+    margin-top: 16px;
+    margin-bottom: 6px;
+    page-break-after: avoid;
+  }
+  h3.minor {
+    font-size: 11pt;
+    color: #166534;
+    margin-top: 12px;
+    margin-bottom: 4px;
+  }
+  p { margin: 6px 0; }
+  ul, ol { margin: 6px 0 10px 0; padding-left: 22px; }
+  li { margin-bottom: 4px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 14px 0;
+    font-size: 9.5pt;
+    page-break-inside: avoid;
+  }
+  th, td {
+    border: 1px solid #CBD5E1;
+    padding: 7px 9px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background-color: #166534;
+    color: #FFFFFF;
+    font-weight: 700;
+  }
+  tr:nth-child(even) td {
+    background-color: #F8FAF7;
+  }
+  .formula-box {
+    background: #F0FDF4;
+    border: 1px solid #86EFAC;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 10px 0;
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 10pt;
+    page-break-inside: avoid;
+  }
+  .callout {
+    background: #FEFCE8;
+    border-left: 4px solid #D97706;
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin: 10px 0;
+    page-break-inside: avoid;
+  }
+  .arch-box {
+    background: #132A1C;
+    color: #ECFDF5;
+    padding: 14px 16px;
+    border-radius: 8px;
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 9pt;
+    white-space: pre;
+    line-height: 1.35;
+    margin: 10px 0;
+    page-break-inside: avoid;
+  }
+  code {
+    background: #E2E8F0;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 9.5pt;
+  }
+  .page-break { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<!-- ==================== COVER PAGE ==================== -->
+<div class="cover">
+  <div>
+    <span class="badge">College Mini-Project Technical Report &amp; Viva Guide</span>
+    <h1>EcoTrack – Gamified Carbon Footprint Tracker</h1>
+    <h2>Complete Full-Stack Architecture, Technology Stack, Core Computer Science Concepts, Mathematical Calculations &amp; Scientific Emission Data References</h2>
+    <p>
+      <strong>EcoTrack</strong> is a production-grade, full-stack mobile application designed to help individuals monitor their daily carbon footprint (measured in <strong>kg CO₂e</strong>), understand the environmental impact of everyday activities across Transportation, Electricity, Food, and Lifestyle, and develop sustainable habits through server-validated gamification.
+    </p>
+
+    <div class="cover-box">
+      <strong>Key Project Highlights:</strong>
+      <ul>
+        <li><strong>15-Screen Mobile App:</strong> Built with React Native (0.88) &amp; Expo SDK 58 in ES6+ JavaScript, compiled into a standalone Android <code>EcoTrack.apk</code>.</li>
+        <li><strong>Layered REST API Backend:</strong> Node.js + Express.js 5 + Mongoose 9 ODM with JWT authentication, bcrypt hashing, request sanitization, and rate limiting.</li>
+        <li><strong>8 Indexed MongoDB Collections:</strong> Enforcing referential structure, compound indexes, and atomic duplicate-reward prevention.</li>
+        <li><strong>13 Scientifically Sourced Indian Emission Factors:</strong> Central Electricity Authority (CEA India v20.0), ARAI Pune &amp; CPCB (MoEFCC), India GHG Program (WRI India, CII &amp; TERI), ICAR–IARI New Delhi (Pathak et al., 2010), NDDB / ICAR–NDRI, and CIPET.</li>
+        <li><strong>Automated Verification:</strong> 9 end-to-end integration test suites using Node's native test runner and Supertest.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div>
+    <table>
+      <tr>
+        <th>Attribute</th>
+        <th>Details</th>
+      </tr>
+      <tr>
+        <td><strong>Project Title</strong></td>
+        <td>EcoTrack – Gamified Carbon Footprint Tracker</td>
+      </tr>
+      <tr>
+        <td><strong>Application Type</strong></td>
+        <td>Full-Stack Mobile Application (Android APK + REST API + MongoDB)</td>
+      </tr>
+      <tr>
+        <td><strong>Frontend Stack</strong></td>
+        <td>React Native, Expo, React Navigation, Axios, React Native SVG, SecureStore, AsyncStorage</td>
+      </tr>
+      <tr>
+        <td><strong>Backend &amp; DB Stack</strong></td>
+        <td>Node.js, Express.js, MongoDB Atlas / In-Memory MongoDB, Mongoose, JWT, bcryptjs</td>
+      </tr>
+      <tr>
+        <td><strong>Color Palette</strong></td>
+        <td>Forest Green (<code>#166534</code>), Light Green (<code>#86EFAC</code>), Emerald (<code>#10B981</code>), Off-White (<code>#F8FAF7</code>)</td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<!-- ==================== SECTION 1: HOW IT WAS BUILT ==================== -->
+<h1 class="sec">1. How This Project Was Built (12-Phase Engineering Methodology)</h1>
+<p>
+  Rather than building a static UI mockup, EcoTrack was engineered using a strict <strong>bottom-up, 12-phase full-stack methodology</strong> where every backend service was verified before connecting the mobile screens:
+</p>
+<ol>
+  <li><strong>Phase 1 – Project Setup &amp; Monorepo Structure:</strong> Created two decoupled directories (<code>backend/</code> and <code>mobile/</code>) with separate <code>package.json</code> manifests, environment templates (<code>.env.example</code>), and documentation folders.</li>
+  <li><strong>Phase 2 – Backend Configuration &amp; Resilient MongoDB Connection:</strong> Built <code>src/config/env.js</code> (fail-fast secret validation) and <code>src/config/db.js</code> supporting both cloud <strong>MongoDB Atlas</strong> and an automatic local fallback using <code>mongodb-memory-server</code> so the project runs out-of-the-box without external credentials.</li>
+  <li><strong>Phase 3 – Database Schemas &amp; Authentication APIs:</strong> Designed 8 Mongoose models with compound unique indexes, bcrypt password hashing (10 salt rounds), and stateless JWT bearer authentication.</li>
+  <li><strong>Phase 4 – React Native Expo Setup &amp; Navigation Hierarchy:</strong> Configured React Navigation v7 combining a Root Native Stack (Splash, Onboarding, Auth, Modal screens) with a 5-tab Bottom Tab Navigator.</li>
+  <li><strong>Phase 5 – Authentication UI &amp; Persistent Sessions:</strong> Built Onboarding, Login, and Registration screens integrated with hardware-backed <code>expo-secure-store</code> and an Axios 401 auto-logout interceptor.</li>
+  <li><strong>Phase 6 – Carbon Calculation Engine &amp; Configurable Factor Service:</strong> Seeded 13 peer-reviewed/official emission factors into MongoDB and built <code>carbonService.js</code> to compute direct vs. lifecycle emissions and baseline comparisons on the server.</li>
+  <li><strong>Phase 7 – Activity Tracking &amp; CRUD Ownership:</strong> Built <code>activityService.js</code> and mobile screens to log, edit, delete, and filter activities by category and date range while enforcing strict user ownership.</li>
+  <li><strong>Phase 8 – Home Dashboard &amp; Aggregation Analytics:</strong> Implemented timezone-aware MongoDB aggregation pipelines (<code>$dateToString</code>, <code>$dateTrunc</code>, <code>$facet</code>) and custom responsive SVG charts (<code>EmissionBarChart</code>, <code>CategoryBreakdownChart</code>, <code>ProgressRing</code>).</li>
+  <li><strong>Phase 9 – Gamification Engine, Ledger, Levels &amp; Badges:</strong> Built an append-only points ledger (<code>PointsTransaction</code>) with daily reward caps, point reversal on activity deletion, 5 experience levels, and 15 auto-unlocked achievement badges.</li>
+  <li><strong>Phase 10 – Daily/Weekly Challenges &amp; Leaderboards:</strong> Created rolling challenge instances validated dynamically against user <code>Activity</code> records, plus all-time and weekly leaderboards.</li>
+  <li><strong>Phase 11 – Profile, Avatar Customization &amp; Runtime Server Switcher:</strong> Added profile editing, daily carbon target customization, password updates, and an in-app Backend URL switcher for seamless APK demos across changing Wi-Fi networks.</li>
+  <li><strong>Phase 12 – Automated Testing, Native Android Prebuild &amp; APK Compilation:</strong> Verified all API flows with 9 Supertest integration test suites and compiled the native signed <code>EcoTrack.apk</code> using Gradle &amp; Android NDK.</li>
+</ol>
+
+<!-- ==================== SECTION 2: TECHNOLOGY STACK ==================== -->
+<h1 class="sec">2. Complete Technology Stack &amp; Why Each Tool Was Chosen</h1>
+
+<h2 class="sub">2.1 Mobile Application (Frontend)</h2>
+<table>
+  <tr>
+    <th>Technology / Library</th>
+    <th>Version</th>
+    <th>Role in EcoTrack &amp; Architectural Justification</th>
+  </tr>
+  <tr>
+    <td><strong>React Native</strong></td>
+    <td>0.88.1</td>
+    <td>Cross-platform native mobile UI rendering using real Android native views and the Hermes JS engine.</td>
+  </tr>
+  <tr>
+    <td><strong>Expo SDK</strong></td>
+    <td>~58.0</td>
+    <td>Provides native device APIs, font bundling, prebuild tooling, and seamless development via Expo Go &amp; Gradle.</td>
+  </tr>
+  <tr>
+    <td><strong>React Navigation</strong> (Native Stack + Bottom Tabs)</td>
+    <td>^7.x</td>
+    <td>Manages authentication guards, 5 bottom tabs (Home, Activities, Challenges, Leaderboard, Profile), and detail stacks.</td>
+  </tr>
+  <tr>
+    <td><strong>Axios</strong></td>
+    <td>^1.x</td>
+    <td>HTTP client with request interceptors (auto-attaching <code>Authorization: Bearer &lt;JWT&gt;</code>) and response error normalization.</td>
+  </tr>
+  <tr>
+    <td><strong>React Native SVG</strong></td>
+    <td>15.x</td>
+    <td>Powers the custom vector <code>ProgressRing</code>, <code>EmissionBarChart</code>, and <code>CategoryBreakdownChart</code> with zero native crashes.</td>
+  </tr>
+  <tr>
+    <td><strong>Expo SecureStore</strong></td>
+    <td>~55.0</td>
+    <td>Encrypts and stores the sensitive JWT authentication token in Android Keystore (never in plain-text storage).</td>
+  </tr>
+  <tr>
+    <td><strong>AsyncStorage</strong></td>
+    <td>2.x</td>
+    <td>Stores non-sensitive local preferences: onboarding completion flag and custom backend server URL override.</td>
+  </tr>
+</table>
+
+<h2 class="sub">2.2 Backend &amp; Database</h2>
+<table>
+  <tr>
+    <th>Technology / Library</th>
+    <th>Version</th>
+    <th>Role in EcoTrack &amp; Architectural Justification</th>
+  </tr>
+  <tr>
+    <td><strong>Node.js &amp; Express.js</strong></td>
+    <td>v22 / v5.3</td>
+    <td>Event-driven REST API server with modular routing, middleware chaining, and centralized async error handling.</td>
+  </tr>
+  <tr>
+    <td><strong>MongoDB &amp; Mongoose ODM</strong></td>
+    <td>v8.2 / v9.12</td>
+    <td>Document database with strict Mongoose schemas, validation rules, compound unique indexes, and aggregation pipelines.</td>
+  </tr>
+  <tr>
+    <td><strong>JSON Web Tokens (<code>jsonwebtoken</code>)</strong></td>
+    <td>^9.0.3</td>
+    <td>Stateless authentication tokens signed with <code>JWT_SECRET</code> and verified on every protected API endpoint.</td>
+  </tr>
+  <tr>
+    <td><strong><code>bcryptjs</code></strong></td>
+    <td>^3.0.3</td>
+    <td>One-way salted password hashing (10 salt rounds) so plaintext passwords are never stored or logged.</td>
+  </tr>
+  <tr>
+    <td><strong><code>express-validator</code></strong></td>
+    <td>^7.3.2</td>
+    <td>Validates and whitelists incoming request fields (silently stripping any client-spoofed <code>points</code> or <code>co2Emission</code> fields).</td>
+  </tr>
+  <tr>
+    <td><strong><code>helmet</code> &amp; <code>express-rate-limit</code></strong></td>
+    <td>^8.x</td>
+    <td>Sets secure HTTP headers and rate-limits authentication endpoints (max 20 attempts per 15 minutes) against brute-force attacks.</td>
+  </tr>
+</table>
+
+<!-- ==================== SECTION 3: CS & SE CONCEPTS ==================== -->
+<div class="page-break"></div>
+<h1 class="sec">3. Core Computer Science &amp; Software Engineering Concepts Used</h1>
+
+<div class="arch-box">[ Mobile App: 15 React Native Screens ]
+       │   ▲
+       │   │  REST JSON Envelope: { success, message, data, meta }
+       ▼   │  Header: Authorization: Bearer &lt;JWT&gt;
+[ Express Middleware Pipeline ]
+  1. Helmet (Security Headers) &amp; CORS
+  2. JSON Body Parser (64 KB payload limit)
+  3. Custom NoSQL Injection Sanitizer (strips '$' and '.' keys in-place)
+  4. Rate Limiter (20 req/15m on /api/auth, 300 req/1m general)
+  5. JWT Auth Middleware (protect)
+  6. Request Validator &amp; Field Whitelister (express-validator + matchedData)
+       │
+       ▼
+[ Domain Service Layer (Business Logic) ]
+  ├── carbonService      (Factor lookup, direct vs lifecycle math, baseline avoided CO₂e)
+  ├── activityService    (Activity CRUD, date backdate guard, point reconciliation)
+  ├── pointsService      (Idempotent append-only ledger, daily slot caps, reversals)
+  ├── levelService       (5-tier XP threshold computation)
+  ├── challengeService   (Auto-period generation, rule evaluation, idempotent claims)
+  ├── achievementService (7-kind badge rule engine + consecutive day streak algorithm)
+  ├── analyticsService   (Timezone-aware MongoDB $facet &amp; $dateTrunc aggregations)
+  └── leaderboardService (All-time &amp; weekly rankings with email privacy projection)
+       │
+       ▼
+[ MongoDB Database (8 Indexed Collections via Mongoose ODM) ]</div>
+
+<h2 class="sub">3.1 Key Architectural &amp; Security Concepts (Important for Viva)</h2>
+<ol>
+  <li><strong>Separation of Concerns (3-Tier Layered Architecture):</strong>
+    Routes only define URL paths and middleware; Controllers only handle HTTP request/response objects; Services contain 100% of business rules and database queries; Models define data structure and indexes.</li>
+  <li><strong>Never Trust the Client (Zero-Trust Payload Whitelisting):</strong>
+    A malicious user could send <code>{ "category": "transport", "activityType": "walking", "quantity": 1, "co2Emission": -500, "points": 99999 }</code>. EcoTrack's <code>validate.js</code> middleware extracts <em>only</em> validated fields via <code>matchedData(req)</code>, and <code>carbonService</code> + <code>pointsService</code> recompute all CO₂e and points exclusively on the server.</li>
+  <li><strong>Idempotency &amp; Race-Condition Prevention via Database Unique Indexes:</strong>
+    Instead of relying on slow read-then-write checks in JavaScript (which fail if a user double-taps "Claim Reward" rapidly), <code>PointsTransaction</code> enforces a database-level compound unique index on <code>{ userId: 1, source: 1, sourceId: 1 }</code>. If two concurrent requests try to claim the same challenge or daily reward slot, MongoDB atomically rejects the second insert with error code <code>E11000</code> (Duplicate Key).</li>
+  <li><strong>Append-Only Ledger Pattern &amp; Anti-Farming Reversals:</strong>
+    Every point change is recorded as an immutable ledger row in <code>PointsTransactions</code>, while <code>User.totalPoints</code> is a cached sum updated via atomic <code>$inc</code>. Furthermore, daily activity rewards use numbered daily slots (e.g., <code>walk:2026-11-27:1</code>, <code>walk:2026-11-27:2</code>). If a user logs a walk (+15 pts) and then <em>deletes</em> that activity, <code>reverseActivityRewards()</code> inserts a <code>-15 pts</code> reversal transaction while keeping slot <code>walk:2026-11-27:1</code> occupied—preventing users from logging and deleting activities in a loop to farm points.</li>
+  <li><strong>Factor Snapshot Versioning (Historical Reproducibility):</strong>
+    When an activity is logged, the server copies <code>emissionFactor</code>, <code>factorKey</code>, <code>factorVersion</code> (e.g., <code>CEA-v20</code>), and <code>scope</code> onto the <code>Activity</code> document. If national grid emission factors are updated next year, historical activity records remain scientifically accurate for the date they occurred.</li>
+  <li><strong>NoSQL Operator Injection Defense:</strong>
+    In MongoDB, an attacker sending <code>{ "email": { "$gt": "" } }</code> in a JSON body could bypass login checks if raw objects are passed to queries. Our custom <code>sanitize.js</code> middleware recursively strips every key starting with <code>$</code> or containing <code>.</code> from <code>req.body</code>, <code>req.query</code>, and <code>req.params</code> before any controller runs.</li>
+  <li><strong>IDOR (Insecure Direct Object Reference) Protection:</strong>
+    Every single activity query scopes by <em>both</em> record ID and the authenticated user's ID: <code>Activity.findOne({ _id: id, userId: req.user._id })</code>. Attempting to view, edit, or delete another user's activity returns <code>404 Not Found</code>.</li>
+</ol>
+
+<!-- ==================== SECTION 4: MATHEMATICAL CALCULATIONS ==================== -->
+<div class="page-break"></div>
+<h1 class="sec">4. Exact Mathematical Calculations &amp; Algorithms</h1>
+
+<h2 class="sub">4.1 Carbon Emission Calculation Formula</h2>
+<p>For any logged activity with quantity $Q$ and server-side emission factor $F_{\text{activity}}$ ($\text{kg CO}_2\text{e per unit}$):</p>
+<div class="formula-box">
+  co2Emission (kg CO₂e) = round( Q × F_activity , 3 )
+</div>
+<p>
+  <strong>Baseline Avoided Emissions (Only When a Documented Baseline Exists):</strong><br/>
+  EcoTrack never makes misleading claims that an activity has "negative emissions." Instead, zero- or low-carbon alternatives that replace a high-carbon default (such as walking, cycling, bus, or train instead of driving a solo car, or refilling a reusable bottle instead of buying a single-use 500 mL PET bottle) report an <em>estimated avoided emission</em> against an explicitly named baseline factor $F_{\text{baseline}}$:
+</p>
+<div class="formula-box">
+  avoidedCo2 (kg CO₂e) = round( max( 0, (Q × F_baseline) − co2Emission ) , 3 )
+</div>
+<p><strong>Worked Examples:</strong></p>
+<ul>
+  <li><strong>Walking 3.5 km:</strong>
+    $F_{\text{walking}} = 0\text{ kg/km}$ (direct), $F_{\text{baseline (Indian car)}} = 0.148\text{ kg/km}$.<br/>
+    $\text{co2Emission} = 3.5 \times 0 = \mathbf{0.000\text{ kg CO}_2\text{e}}$.<br/>
+    $\text{avoidedCo2} = 3.5 \times 0.148 - 0 = \mathbf{0.518\text{ kg CO}_2\text{e}}$ (labeled <em>"Estimated vs. solo average Indian passenger car baseline"</em>).</li>
+  <li><strong>Taking a City Bus for 10 km:</strong>
+    $F_{\text{bus}} = 0.054\text{ kg/passenger-km}$, $F_{\text{baseline (Indian car)}} = 0.148\text{ kg/km}$.<br/>
+    $\text{co2Emission} = 10 \times 0.054 = \mathbf{0.540\text{ kg CO}_2\text{e}}$.<br/>
+    $\text{avoidedCo2} = (10 \times 0.148) - 0.540 = \mathbf{0.940\text{ kg CO}_2\text{e}}$.</li>
+  <li><strong>Using 5.5 kWh of Grid Electricity:</strong>
+    $F_{\text{grid}} = 0.727\text{ kg/kWh}$ (no baseline).<br/>
+    $\text{co2Emission} = 5.5 \times 0.727 = \mathbf{3.999\text{ kg CO}_2\text{e}}$, $\text{avoidedCo2} = \mathbf{0\text{ kg CO}_2\text{e}}$.</li>
+</ul>
+
+<h2 class="sub">4.2 Daily Carbon Goal Progress Calculation</h2>
+<p>Each user has a configurable daily carbon budget $G_{\text{daily}}$ (default $5.0\text{ kg CO}_2\text{e/day}$). Given today's total emissions $E_{\text{today}}$:</p>
+<div class="formula-box">
+  remainingKg = max( 0, G_daily − E_today )
+  progress    = min( 1.0, E_today / G_daily )
+  exceeded    = ( E_today &gt; G_daily )
+</div>
+
+<h2 class="sub">4.3 Gamification Points, Daily Caps &amp; Level Progression</h2>
+<table>
+  <tr>
+    <th>Reward Trigger</th>
+    <th>Minimum Quantity</th>
+    <th>Points Awarded</th>
+    <th>Daily Cap (Per Calendar Day)</th>
+    <th>Unique Ledger <code>sourceId</code> Pattern</th>
+  </tr>
+  <tr>
+    <td>Walking instead of vehicle</td>
+    <td>$\ge 1\text{ km}$</td>
+    <td><strong>+15 pts</strong></td>
+    <td>Max 2× / day (30 pts)</td>
+    <td><code>walk:YYYY-MM-DD:1..2</code></td>
+  </tr>
+  <tr>
+    <td>Cycling instead of vehicle</td>
+    <td>$\ge 1\text{ km}$</td>
+    <td><strong>+15 pts</strong></td>
+    <td>Max 2× / day (30 pts)</td>
+    <td><code>cycle:YYYY-MM-DD:1..2</code></td>
+  </tr>
+  <tr>
+    <td>Reusable water bottle refill</td>
+    <td>$\ge 1\text{ refill}$</td>
+    <td><strong>+10 pts</strong></td>
+    <td>Max 1× / day (10 pts)</td>
+    <td><code>reusable_bottle:YYYY-MM-DD:1</code></td>
+  </tr>
+  <tr>
+    <td>Public transport (Bus / Train)</td>
+    <td>$\ge 1\text{ km}$</td>
+    <td><strong>+5 pts</strong></td>
+    <td>Max 2× / day (10 pts)</td>
+    <td><code>public_transport:YYYY-MM-DD:1..2</code></td>
+  </tr>
+  <tr>
+    <td>Vegetarian meal</td>
+    <td>$\ge 1\text{ meal}$</td>
+    <td><strong>+5 pts</strong></td>
+    <td>Max 3× / day (15 pts)</td>
+    <td><code>veg_meal:YYYY-MM-DD:1..3</code></td>
+  </tr>
+  <tr>
+    <td>Complete a Daily Challenge</td>
+    <td>Server-verified target</td>
+    <td><strong>+20 pts</strong></td>
+    <td>1× per challenge instance</td>
+    <td><code>&lt;challengeId&gt;</code></td>
+  </tr>
+  <tr>
+    <td>Complete a Weekly Challenge</td>
+    <td>Server-verified target</td>
+    <td><strong>+100 pts</strong></td>
+    <td>1× per challenge instance</td>
+    <td><code>&lt;challengeId&gt;</code></td>
+  </tr>
+</table>
+
+<p><strong>Experience Level Thresholds &amp; Progress Formula:</strong></p>
+<table>
+  <tr>
+    <th>Level</th>
+    <th>Title</th>
+    <th>Minimum Points ($P_{\min}$)</th>
+    <th>Next Level Threshold ($P_{\text{next}}$)</th>
+    <th>XP Bar Formula</th>
+  </tr>
+  <tr>
+    <td>Level 1</td>
+    <td><strong>Seedling</strong></td>
+    <td>0 pts</td>
+    <td>200 pts</td>
+    <td rowspan="5">$$\text{Progress} = \min\left(1, \frac{P_{\text{user}} - P_{\min}}{P_{\text{next}} - P_{\min}}\right)$$</td>
+  </tr>
+  <tr>
+    <td>Level 2</td>
+    <td><strong>Eco Explorer</strong></td>
+    <td>200 pts</td>
+    <td>600 pts</td>
+  </tr>
+  <tr>
+    <td>Level 3</td>
+    <td><strong>Green Warrior</strong></td>
+    <td>600 pts</td>
+    <td>1,500 pts</td>
+  </tr>
+  <tr>
+    <td>Level 4</td>
+    <td><strong>Earth Guardian</strong></td>
+    <td>1,500 pts</td>
+    <td>3,000 pts</td>
+  </tr>
+  <tr>
+    <td>Level 5</td>
+    <td><strong>Planet Hero</strong></td>
+    <td>3,000 pts</td>
+    <td>Max Level (100%)</td>
+  </tr>
+</table>
+
+<h2 class="sub">4.4 Consecutive-Day Streak &amp; Trend Percentage Algorithms</h2>
+<ul>
+  <li><strong>Consecutive-Day Activity Streak (<code>achievementService.js</code>):</strong>
+    All distinct local calendar dates (`YYYY-MM-DD` in `Asia/Kolkata`) on which a user logged at least one activity are sorted chronologically and converted to integer day numbers $d_i$. A streak increments whenever $d_i - d_{i-1} = 1$, and resets to 1 otherwise. The current streak remains active if the last logged day is today or yesterday.</li>
+  <li><strong>Emission Reduction Trend Percentage (<code>analyticsService.js</code>):</strong>
+    $$\text{changePct} = \text{round}\left(\frac{E_{\text{current}} - E_{\text{previous}}}{E_{\text{previous}}} \times 100,\ 1\right)\%$$
+    A negative percentage ($\text{changePct} < 0$) indicates an <strong>emission reduction</strong> (highlighted in green with a downward trend arrow).</li>
+</ul>
+
+<!-- ==================== SECTION 5: SCIENTIFIC DATA REFERENCES ==================== -->
+<div class="page-break"></div>
+<h1 class="sec">5. Scientific Emission Factor Table &amp; Data References</h1>
+<p>
+  Every emission factor in EcoTrack is stored in MongoDB (seeded from <code>backend/src/seed/emissionFactors.json</code>) with its exact scientific/government source, geographical applicability, scope, and assumptions:
+</p>
+<table>
+  <tr>
+    <th>Activity Key</th>
+    <th>Category</th>
+    <th>Factor &amp; Unit</th>
+    <th>Scope</th>
+    <th>Region</th>
+    <th>Official Source &amp; Documented Assumptions</th>
+  </tr>
+  <tr>
+    <td><code>transport.walking</code></td>
+    <td>Transport</td>
+    <td><strong>0.000</strong> kg/km</td>
+    <td>Direct</td>
+    <td>India</td>
+    <td>Zero tailpipe fuel combustion. Baseline comparison uses <code>transport.car</code> (0.148 kg/km, ARAI / India GHG Program).</td>
+  </tr>
+  <tr>
+    <td><code>transport.cycling</code></td>
+    <td>Transport</td>
+    <td><strong>0.000</strong> kg/km</td>
+    <td>Direct</td>
+    <td>India</td>
+    <td>Pedal cycling has zero tailpipe emissions. Baseline comparison uses <code>transport.car</code> (0.148 kg/km).</td>
+  </tr>
+  <tr>
+    <td><code>transport.bus</code></td>
+    <td>Transport</td>
+    <td><strong>0.05400</strong> kg/km</td>
+    <td>Direct</td>
+    <td>India</td>
+    <td><strong>India GHG Program (WRI India, CII &amp; TERI)</strong> – <em>India Specific Road Transport Emission Factors</em>: Intra-city / STU bus per passenger-km (assuming typical Indian bus occupancy of 35–45 passengers).</td>
+  </tr>
+  <tr>
+    <td><code>transport.train</code></td>
+    <td>Transport</td>
+    <td><strong>0.01500</strong> kg/km</td>
+    <td>Direct</td>
+    <td>India</td>
+    <td><strong>India GHG Program (WRI India, CII &amp; TERI) &amp; Ministry of Railways</strong> – <em>GHG Emission Factor for Passenger Rail Transport in India</em> (Indian Railways / urban metro per passenger-km).</td>
+  </tr>
+  <tr>
+    <td><code>transport.car</code></td>
+    <td>Transport</td>
+    <td><strong>0.14800</strong> kg/km</td>
+    <td>Direct</td>
+    <td>India</td>
+    <td><strong>ARAI (Automotive Research Association of India, Pune), CPCB &amp; India GHG Program</strong> – <em>India Specific Road Transport Emission Factors</em> (Indian passenger car fleet average per vehicle-km, solo driver occupancy).</td>
+  </tr>
+  <tr>
+    <td><code>transport.motorcycle</code></td>
+    <td>Transport</td>
+    <td><strong>0.04200</strong> kg/km</td>
+    <td>Direct</td>
+    <td>India</td>
+    <td><strong>ARAI (Pune) &amp; CPCB (MoEFCC, Govt. of India)</strong> – <em>Emission Factor Development for Indian Vehicles</em>: 4-stroke 100–150 cc Indian commuter motorcycle/scooter per vehicle-km.</td>
+  </tr>
+  <tr>
+    <td><code>electricity.grid</code></td>
+    <td>Electricity</td>
+    <td><strong>0.72700</strong> kg/kWh</td>
+    <td>Direct (Scope 2)</td>
+    <td><strong>India National Grid</strong></td>
+    <td><strong>Central Electricity Authority (CEA), Ministry of Power, Govt. of India</strong> – <em>CO₂ Baseline Database for the Indian Power Sector, Version 20.0</em> (Dec 2024, FY 2023–24 weighted average grid emission rate including renewables: $0.727\text{ tCO}_2/\text{MWh}$).</td>
+  </tr>
+  <tr>
+    <td><code>food.vegetarian_meal</code></td>
+    <td>Food</td>
+    <td><strong>0.75000</strong> kg/meal</td>
+    <td>Lifecycle</td>
+    <td>India</td>
+    <td><strong>ICAR–Indian Agricultural Research Institute (IARI, Pusa, New Delhi)</strong> – Pathak, H. et al. (2010), <em>"Carbon Footprint of Indian Food Items," Agriculture, Ecosystems &amp; Environment</em> 139:66–73 (balanced Indian vegetarian meal/thali: chapati/rice, dal, vegetables, curd).</td>
+  </tr>
+  <tr>
+    <td><code>food.non_vegetarian_meal</code></td>
+    <td>Food</td>
+    <td><strong>1.65000</strong> kg/meal</td>
+    <td>Lifecycle</td>
+    <td>India</td>
+    <td><strong>ICAR–Indian Agricultural Research Institute (IARI, Pusa, New Delhi)</strong> – Pathak, H. et al. (2010), <em>Agriculture, Ecosystems &amp; Environment</em> 139:66–73 (Indian non-vegetarian meal with poultry/meat/fish curry).</td>
+  </tr>
+  <tr>
+    <td><code>food.dairy_milk</code></td>
+    <td>Food</td>
+    <td><strong>1.90000</strong> kg/litre</td>
+    <td>Lifecycle</td>
+    <td>India</td>
+    <td><strong>ICAR–IARI (Pathak et al., 2010) &amp; NDDB / ICAR–NDRI (National Dairy Research Institute, Karnal)</strong> – Indian smallholder mixed crop-livestock dairy lifecycle estimate ($1.4\text{–}2.4\text{ kg CO}_2\text{e/litre}$).</td>
+  </tr>
+  <tr>
+    <td><code>lifestyle.reusable_bottle</code></td>
+    <td>Lifestyle</td>
+    <td><strong>0.00000</strong> kg/refill</td>
+    <td>Lifecycle</td>
+    <td>India</td>
+    <td>Marginal footprint of RO/filtered tap water refill treated as $\approx 0$; avoided emissions estimated against <code>lifestyle.plastic_bottle</code> ($0.083\text{ kg}$).</td>
+  </tr>
+  <tr>
+    <td><code>lifestyle.plastic_bottle</code></td>
+    <td>Lifestyle</td>
+    <td><strong>0.08300</strong> kg/bottle</td>
+    <td>Lifecycle</td>
+    <td>India</td>
+    <td><strong>CPCB (Central Pollution Control Board, MoEFCC) &amp; CIPET</strong> LCA benchmark (~83 g $\text{CO}_2\text{e}$) for a standard single-use 500 mL virgin PET water bottle in India.</td>
+  </tr>
+  <tr>
+    <td><code>lifestyle.plastic_packaging</code></td>
+    <td>Lifestyle</td>
+    <td><strong>2.50000</strong> kg/kg</td>
+    <td>Lifecycle</td>
+    <td>India</td>
+    <td><strong>CPCB &amp; CIPET</strong> cradle-to-gate virgin PET/PE resin synthesis and film extrusion footprint ($2.2\text{–}2.7\text{ kg CO}_2\text{e}$ per kg of plastic packaging).</td>
+  </tr>
+</table>
+
+<!-- ==================== SECTION 6: DATABASE & SCREENS ==================== -->
+<div class="page-break"></div>
+<h1 class="sec">6. MongoDB Database Collections &amp; Indexes</h1>
+<table>
+  <tr>
+    <th>Collection</th>
+    <th>Key Fields</th>
+    <th>Indexes &amp; Constraints</th>
+  </tr>
+  <tr>
+    <td><strong>Users</strong></td>
+    <td><code>name, email, passwordHash, avatar, bio, dailyGoalKg, totalPoints, level</code></td>
+    <td>Unique index on <code>email</code>; compound leaderboard index on <code>{ totalPoints: -1, createdAt: 1 }</code>; <code>passwordHash</code> has <code>select: false</code>.</td>
+  </tr>
+  <tr>
+    <td><strong>EmissionFactors</strong></td>
+    <td><code>key, category, activityType, unit, factor, scope, region, source, version, baselineKey, isLowCarbon, maxPerEntry</code></td>
+    <td>Unique index on <code>key</code>; compound unique index on <code>{ category: 1, activityType: 1 }</code>.</td>
+  </tr>
+  <tr>
+    <td><strong>Activities</strong></td>
+    <td><code>userId, category, activityType, quantity, unit, emissionFactor, factorVersion, scope, co2Emission, avoidedCo2, isLowCarbon, note, occurredAt</code></td>
+    <td>Compound indexes on <code>{ userId: 1, occurredAt: -1 }</code> and <code>{ userId: 1, category: 1, occurredAt: -1 }</code> for fast history &amp; analytics queries.</td>
+  </tr>
+  <tr>
+    <td><strong>Challenges</strong></td>
+    <td><code>templateKey, title, description, type, rule, target, unit, rewardPoints, startDate, endDate, isActive</code></td>
+    <td>Compound unique index on <code>{ templateKey: 1, startDate: 1 }</code> preventing duplicate period generation.</td>
+  </tr>
+  <tr>
+    <td><strong>UserChallenges</strong></td>
+    <td><code>userId, challengeId, progress, status, completedAt, claimedAt</code></td>
+    <td>Compound unique index on <code>{ userId: 1, challengeId: 1 }</code> (one join record per user per challenge).</td>
+  </tr>
+  <tr>
+    <td><strong>Achievements</strong></td>
+    <td><code>key, title, description, icon, pointsRequired, criteria { kind, value, activityTypes }</code></td>
+    <td>Unique index on <code>key</code> (15 seeded badges across 7 criteria kinds).</td>
+  </tr>
+  <tr>
+    <td><strong>UserAchievements</strong></td>
+    <td><code>userId, achievementId, unlockedAt</code></td>
+    <td>Compound unique index on <code>{ userId: 1, achievementId: 1 }</code> so badges can never be unlocked twice.</td>
+  </tr>
+  <tr>
+    <td><strong>PointsTransactions</strong></td>
+    <td><code>userId, points, source, sourceId, refId, description, createdAt</code></td>
+    <td>Compound unique index on <code>{ userId: 1, source: 1, sourceId: 1 }</code> (core anti-fraud &amp; anti-duplicate guarantee); index on <code>{ createdAt: -1 }</code> for weekly leaderboard aggregation.</td>
+  </tr>
+</table>
+
+<h1 class="sec">7. All 15 Mobile Application Screens &amp; Features</h1>
+<ol>
+  <li><strong>Splash Screen (<code>SplashScreen.js</code>):</strong> Displays branding while checking hardware-encrypted JWT in <code>SecureStore</code> and validating the session via <code>GET /api/auth/me</code>.</li>
+  <li><strong>Onboarding Screen (<code>OnboardingScreen.js</code>):</strong> 3-slide interactive walkthrough introducing carbon tracking, eco-points, and analytics (persisted via <code>AsyncStorage</code>).</li>
+  <li><strong>Registration Screen (<code>RegisterScreen.js</code>):</strong> Full name, email, password (8+ chars, alphanumeric), and confirm password validation.</li>
+  <li><strong>Login Screen (<code>LoginScreen.js</code>):</strong> Email/password sign-in, one-tap Demo Account autofill, and live Backend Server URL switcher for portable APK demos.</li>
+  <li><strong>Home Dashboard (<code>HomeScreen.js</code>):</strong> Today/Week/Month CO₂e summary hero card, SVG <code>ProgressRing</code> for daily budget, Level XP progress bar, 6 quick-log buttons, daily deterministic eco-tip, 7-day bar chart, and recent activities.</li>
+  <li><strong>Carbon Calculator (<code>CarbonCalculatorScreen.js</code>):</strong> Interactive calculator showing exact formula, direct vs. lifecycle scope tag, baseline avoided CO₂e, scientific citation, assumptions, and one-tap "Log This Activity Now".</li>
+  <li><strong>Add / Edit Activity Screen (<code>AddActivityScreen.js</code>):</strong> Category chips, activity type selector with rate per unit, quantity &amp; note inputs, live CO₂e preview, and celebratory level-up / badge modal trigger.</li>
+  <li><strong>Activity History Screen (<code>ActivityHistoryScreen.js</code>):</strong> Filter by category (All, Transport, Electricity, Food, Lifestyle) and date range (All Time, Today, Last 7 Days), with inline Edit and Delete (with point reversal feedback).</li>
+  <li><strong>Challenges Screen (<code>ChallengesScreen.js</code>):</strong> Tabs for Daily (+20 pts), Weekly (+100 pts), and Past Challenge History with live progress bars.</li>
+  <li><strong>Challenge Details Screen (<code>ChallengeDetailsScreen.js</code>):</strong> Start/end dates, rule breakdown, server-verified progress ratio, and context-aware Join / Claim Reward / Log Activity buttons.</li>
+  <li><strong>Leaderboard Screen (<code>LeaderboardScreen.js</code>):</strong> All-Time Global and Current-Week leaderboards with gold/silver/bronze medals and a sticky "Your Current Rank" banner.</li>
+  <li><strong>Achievements &amp; Points Ledger Screen (<code>AchievementsScreen.js</code>):</strong> Dual-tab view showing all 15 badges (unlocked dates + progress bars for locked badges) and the complete chronological Points Transaction Ledger.</li>
+  <li><strong>Analytics Screen (<code>AnalyticsScreen.js</code>):</strong> Daily (7d), Weekly (8w), and Monthly (6m) bar charts with period-over-period % trend indicators, stacked Category Distribution chart, and top activity breakdown.</li>
+  <li><strong>Profile Screen (<code>ProfileScreen.js</code>):</strong> Avatar, bio, level progress card, 4-tile activity &amp; streak grid, lifetime carbon &amp; avoided CO₂e summary, quick links to Achievements &amp; Analytics, and secure Logout.</li>
+  <li><strong>Edit Profile Screen (<code>EditProfileScreen.js</code>):</strong> 10-avatar visual picker, name/bio editor, custom Daily Carbon Budget target (1–100 kg CO₂e/day), and Change Password form.</li>
+</ol>
+
+<h1 class="sec">8. Top Viva / Evaluation Questions &amp; Answers</h1>
+<div class="callout">
+  <strong>Q1: How do you prevent a user from hacking the mobile app to give themselves 10,000 points or claiming a challenge reward multiple times?</strong><br/>
+  <strong>Answer:</strong> First, the backend ignores any points or CO₂ values sent by the client—points are awarded exclusively inside <code>pointsService.js</code> on the server. Second, every challenge claim inserts a document into <code>PointsTransactions</code> with <code>{ userId, source: 'challenge', sourceId: challengeId }</code>, which has a MongoDB <strong>compound unique index</strong>. Even if two requests arrive at the exact same millisecond, MongoDB rejects the duplicate with error <code>E11000</code>. Third, challenge completion is re-verified on the server against actual <code>Activity</code> documents before awarding points.
+</div>
+<div class="callout">
+  <strong>Q2: What happens if a user logs a walking activity to get +15 points, and then immediately deletes that activity?</strong><br/>
+  <strong>Answer:</strong> When an activity is deleted, <code>activityService.remove()</code> calls <code>pointsService.reverseActivityRewards()</code>, which inserts a negative <code>-15 pts</code> reversal transaction into the ledger and deducts 15 points from the user's total. Because the daily reward slot (<code>walk:YYYY-MM-DD:1</code>) remains in the ledger, the user cannot farm points by repeatedly logging and deleting activities.
+</div>
+<div class="callout">
+  <strong>Q3: Why does EcoTrack separate "Direct Emissions" from "Lifecycle Estimates" and "Avoided Emissions"?</strong><br/>
+  <strong>Answer:</strong> In environmental accounting (GHG Protocol), tailpipe/meter emissions (Scope 1 &amp; 2, such as burning petrol in a car or drawing electricity from the Indian grid) are direct operational emissions, whereas food footprint (Scarborough et al., Poore &amp; Nemecek) and plastic production are cradle-to-retail lifecycle estimates (Scope 3). Furthermore, walking 3 km does not remove CO₂ from the atmosphere (its direct emission is 0 kg CO₂e); it only <em>avoids</em> emissions if it replaces a motorized trip. Therefore, EcoTrack records 0 kg CO₂e for walking and reports avoided emissions separately against a documented solo-car baseline ($0.171\text{ kg/km}$).
+</div>
+
+</body>
+</html>

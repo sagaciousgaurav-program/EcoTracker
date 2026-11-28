@@ -1,0 +1,17 @@
+[
+  { "key": "first_step", "title": "First Step", "description": "Log your very first activity.", "icon": "shoe-print", "pointsRequired": 0, "criteria": { "kind": "activity_count", "value": 1 }, "sortOrder": 1 },
+  { "key": "tracker_10", "title": "Dedicated Tracker", "description": "Log 10 activities.", "icon": "notebook", "pointsRequired": 0, "criteria": { "kind": "activity_count", "value": 10 }, "sortOrder": 2 },
+  { "key": "tracker_50", "title": "Carbon Accountant", "description": "Log 50 activities.", "icon": "chart-box", "pointsRequired": 0, "criteria": { "kind": "activity_count", "value": 50 }, "sortOrder": 3 },
+  { "key": "eco_10", "title": "Green Habit", "description": "Log 10 eco-friendly activities.", "icon": "sprout", "pointsRequired": 0, "criteria": { "kind": "eco_activity_count", "value": 10 }, "sortOrder": 4 },
+  { "key": "walker_10", "title": "Happy Feet", "description": "Walk a total of 10 km.", "icon": "walk", "pointsRequired": 0, "criteria": { "kind": "distance_total", "value": 10, "activityTypes": ["walking"] }, "sortOrder": 5 },
+  { "key": "cyclist_50", "title": "Pedal Pusher", "description": "Cycle a total of 50 km.", "icon": "bike", "pointsRequired": 0, "criteria": { "kind": "distance_total", "value": 50, "activityTypes": ["cycling"] }, "sortOrder": 6 },
+  { "key": "transit_50", "title": "Transit Champion", "description": "Travel 50 km by bus or train.", "icon": "train", "pointsRequired": 0, "criteria": { "kind": "distance_total", "value": 50, "activityTypes": ["bus", "train"] }, "sortOrder": 7 },
+  { "key": "bottle_10", "title": "Hydration Hero", "description": "Refill a reusable bottle 10 times.", "icon": "bottle-soda-outline", "pointsRequired": 0, "criteria": { "kind": "type_count", "value": 10, "activityTypes": ["reusable_bottle"] }, "sortOrder": 8 },
+  { "key": "veg_10", "title": "Green Plate", "description": "Log 10 vegetarian meals.", "icon": "food-apple", "pointsRequired": 0, "criteria": { "kind": "type_count", "value": 10, "activityTypes": ["vegetarian_meal"] }, "sortOrder": 9 },
+  { "key": "challenger_1", "title": "Challenger", "description": "Claim your first challenge reward.", "icon": "flag-checkered", "pointsRequired": 0, "criteria": { "kind": "challenges_claimed", "value": 1 }, "sortOrder": 10 },
+  { "key": "challenger_10", "title": "Challenge Master", "description": "Claim 10 challenge rewards.", "icon": "medal", "pointsRequired": 0, "criteria": { "kind": "challenges_claimed", "value": 10 }, "sortOrder": 11 },
+  { "key": "streak_7", "title": "Week Streak", "description": "Log at least one activity on 7 consecutive days.", "icon": "fire", "pointsRequired": 0, "criteria": { "kind": "streak_days", "value": 7 }, "sortOrder": 12 },
+  { "key": "points_200", "title": "Eco Explorer", "description": "Earn 200 eco-points.", "icon": "compass", "pointsRequired": 200, "criteria": { "kind": "points_total", "value": 200 }, "sortOrder": 13 },
+  { "key": "points_1500", "title": "Earth Guardian", "description": "Earn 1,500 eco-points.", "icon": "earth", "pointsRequired": 1500, "criteria": { "kind": "points_total", "value": 1500 }, "sortOrder": 14 },
+  { "key": "points_3000", "title": "Planet Hero", "description": "Earn 3,000 eco-points.", "icon": "crown", "pointsRequired": 3000, "criteria": { "kind": "points_total", "value": 3000 }, "sortOrder": 15 }
+]

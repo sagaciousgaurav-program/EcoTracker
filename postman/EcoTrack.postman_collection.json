@@ -1,0 +1,254 @@
+{
+  "info": {
+    "name": "EcoTrack – Gamified Carbon Footprint Tracker API",
+    "_postman_id": "a7f24e11-6481-443a-851c-ec078ac82026",
+    "description": "Complete Postman collection for testing all EcoTrack REST API endpoints. Login or Register automatically sets the {{token}} collection variable.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "token", "value": "" },
+    { "key": "activityId", "value": "" },
+    { "key": "challengeId", "value": "" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "item": [
+    {
+      "name": "1. Authentication",
+      "item": [
+        {
+          "name": "Register User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.data && json.data.token) pm.collectionVariables.set('token', json.data.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test Student\",\n  \"email\": \"student@college.edu\",\n  \"password\": \"StudentPass123\",\n  \"confirmPassword\": \"StudentPass123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login (Demo User)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.data && json.data.token) pm.collectionVariables.set('token', json.data.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"demo@ecotrack.app\",\n  \"password\": \"DemoPass123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Current User (/auth/me)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/auth/me" }
+        }
+      ]
+    },
+    {
+      "name": "2. Carbon Calculator & Dashboard",
+      "item": [
+        {
+          "name": "List Emission Factors",
+          "request": { "method": "GET", "url": "{{baseUrl}}/carbon/factors" }
+        },
+        {
+          "name": "Calculate Emissions Preview",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/carbon/calculate",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"category\": \"electricity\",\n  \"activityType\": \"grid_electricity\",\n  \"quantity\": 5.5\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Carbon Summary",
+          "request": { "method": "GET", "url": "{{baseUrl}}/carbon/summary" }
+        },
+        {
+          "name": "Get Home Dashboard Bundle",
+          "request": { "method": "GET", "url": "{{baseUrl}}/carbon/dashboard" }
+        }
+      ]
+    },
+    {
+      "name": "3. Activities",
+      "item": [
+        {
+          "name": "Create Activity (Walk 3.5 km)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.data && json.data.activity) pm.collectionVariables.set('activityId', json.data.activity._id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/activities",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"category\": \"transport\",\n  \"activityType\": \"walking\",\n  \"quantity\": 3.5,\n  \"note\": \"Walked to college campus\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List Activities",
+          "request": { "method": "GET", "url": "{{baseUrl}}/activities?limit=20" }
+        },
+        {
+          "name": "Get Single Activity",
+          "request": { "method": "GET", "url": "{{baseUrl}}/activities/{{activityId}}" }
+        },
+        {
+          "name": "Update Activity",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/activities/{{activityId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quantity\": 4.0,\n  \"note\": \"Updated distance\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Activity",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/activities/{{activityId}}" }
+        }
+      ]
+    },
+    {
+      "name": "4. Challenges",
+      "item": [
+        {
+          "name": "List Active Challenges",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.data && json.data.length) pm.collectionVariables.set('challengeId', json.data[0]._id);"
+                ]
+              }
+            }
+          ],
+          "request": { "method": "GET", "url": "{{baseUrl}}/challenges" }
+        },
+        {
+          "name": "Get Challenge Details",
+          "request": { "method": "GET", "url": "{{baseUrl}}/challenges/{{challengeId}}" }
+        },
+        {
+          "name": "Join Challenge",
+          "request": { "method": "POST", "url": "{{baseUrl}}/challenges/{{challengeId}}/join" }
+        },
+        {
+          "name": "Claim Challenge Reward",
+          "request": { "method": "POST", "url": "{{baseUrl}}/challenges/{{challengeId}}/claim" }
+        },
+        {
+          "name": "Challenge History",
+          "request": { "method": "GET", "url": "{{baseUrl}}/challenges/history" }
+        }
+      ]
+    },
+    {
+      "name": "5. Gamification & Leaderboard",
+      "item": [
+        {
+          "name": "Gamification Profile",
+          "request": { "method": "GET", "url": "{{baseUrl}}/gamification/profile" }
+        },
+        {
+          "name": "Achievements List",
+          "request": { "method": "GET", "url": "{{baseUrl}}/gamification/achievements" }
+        },
+        {
+          "name": "Points Ledger History",
+          "request": { "method": "GET", "url": "{{baseUrl}}/gamification/points-history" }
+        },
+        {
+          "name": "Global Leaderboard",
+          "request": { "method": "GET", "url": "{{baseUrl}}/leaderboard/global" }
+        },
+        {
+          "name": "Weekly Leaderboard",
+          "request": { "method": "GET", "url": "{{baseUrl}}/leaderboard/weekly" }
+        }
+      ]
+    },
+    {
+      "name": "6. Analytics & User Profile",
+      "item": [
+        {
+          "name": "Daily Analytics (7 days)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/analytics/daily?days=7" }
+        },
+        {
+          "name": "Weekly Analytics (8 weeks)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/analytics/weekly?weeks=8" }
+        },
+        {
+          "name": "Monthly Analytics (6 months)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/analytics/monthly?months=6" }
+        },
+        {
+          "name": "Category Analytics",
+          "request": { "method": "GET", "url": "{{baseUrl}}/analytics/categories?period=month" }
+        },
+        {
+          "name": "Get User Profile",
+          "request": { "method": "GET", "url": "{{baseUrl}}/users/profile" }
+        },
+        {
+          "name": "Update User Profile",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/users/profile",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Demo Student\",\n  \"avatar\": \"tree\",\n  \"bio\": \"Tracking my daily carbon footprint\",\n  \"dailyGoalKg\": 4.5\n}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
